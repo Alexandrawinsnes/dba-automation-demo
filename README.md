@@ -22,3 +22,21 @@ Run from the project root:
 	bash scripts/analyze-demo.sh
 
 The report is saved in reports/demo-errors.txt
+
+
+## L1 övningsuppgift
+Skriptet läser database.log
+Rapporten error ligger i mappen reports
+
+Detta visar allt som finns i database.log
+	cat logs/database.log
+
+Detta kör skriptet när det är klart
+	bash scripts/analyze-log.sh
+
+Detta visar vad som finns i rapporten, endast error rader
+	cat reports/error.txt
+
+Detta visar hur många rader det finns
+	wc -l reports/errors.txt
+	
