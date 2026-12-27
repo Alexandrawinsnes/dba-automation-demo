@@ -24,7 +24,7 @@ Run from the project root:
 The report is saved in reports/demo-errors.txt
 
 
-## L1 övningsuppgift
+## Lektion 1
 Skriptet läser database.log
 Rapporten error ligger i mappen reports
 
@@ -40,3 +40,35 @@ Detta visar vad som finns i rapporten, endast error rader
 Detta visar hur många rader det finns
 	wc -l reports/errors.txt
 	
+
+## Lektion 2
+
+Mitt skript 'scripts/configure.sh' ska ändra 'backup_enabled=false' till 'true' i 'config/database.conf'
+
+
+Detta startar jag med för att se att utgångsläget stämde, resultatet ska bli 'backup_enabled=false'
+	grep '^backup_enabled=' config/database.conf
+
+	
+Förhandsgranska ändringen med sed utan -i, filen skrivs ut med ändringen men detta ändrar ingenting i filen
+	sed 's/^backup_enabled=false/backup_enabled=true/' config/database.conf
+
+
+Skapar skriptet scripts/configure.sh, i skriptet är raderna nedan det viktigaste. 
+
+Detta ändrar backup_enabled=false till true och sparar även originalet (en säkerhetskopia). 
+	sed -i.bak 's/^backup_enabled=false/backup_enabled=true/' "$config" || exit 1
+Detta flyttar min säkerhetskopia till 'backups'
+	mv "$config.bak" backups/database-before-backup.conf || exit 1
+
+
+Kör sedan skriptet
+Skriptet körs från projektroten
+	bash scripts/configure.sh
+
+Kontrollera resultatet
+Med denna ska vi nu se att false har ändrats till true och att inget annat i filen har ändrats
+	grep '^backup_enabled=' config/database.conf
+jämför originalet
+	diff -u backups/database-before-backup.conf config/database.conf
+
