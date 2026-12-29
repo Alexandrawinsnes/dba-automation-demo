@@ -1,0 +1,17 @@
+---
+- name: Configure local DBA
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Create backup directory
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/../backups/managed"
+        state: directory
+        mode: '0750'
+
+    - name: max_connections
+      ansible.builtin.lineinfile:
+        path: "{{ playbook_dir }}/../config/database.conf"
+        regexp: '^max_connections='
+        line: 'max_connections=150'
+        mode: '0640'

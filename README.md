@@ -42,7 +42,6 @@ Detta visar hur många rader det finns
 	
 
 ## Lektion 2
-
 Mitt skript 'scripts/configure.sh' ska ändra 'backup_enabled=false' till 'true' i 'config/database.conf'
 
 
@@ -72,3 +71,39 @@ Med denna ska vi nu se att false har ändrats till true och att inget annat i fi
 jämför originalet
 	diff -u backups/database-before-backup.conf config/database.conf
 
+
+## Lektion 3
+Ansible
+
+Playbooken som används är ansible/playbook.yml som jag skapat nu tillsammans med ansible/inventory.yml
+ 
+Det playbooken gör är att skapa en katalog backups/managed med rättighet 0750 och ändrar max_connections till 150 i config/database.conf och rättighet 0640. 
+Vi lämnar andra rader oförändrade.
+
+Vi kör från projektroten:
+Innan vi kör skriptet testar vi för att se att det ser korrekt ut
+
+SKa få resultat: ansible/playbook.yml
+	ansible-playbook -i ansible/inventory.yml ansible/playbook.yml --syntax-check
+
+Resultat: OK=2 Changed=2, detta steg visar vad som ändras utan att ändra något
+	ansible-playbook -i ansible/inventory.yml ansible/playbook.yml --check --diff
+
+Kör, kommer bli OK=2 Changed=2 Failed=0
+	ansible-playbook -i ansible/inventory.yml ansible/playbook.yml	
+Detta betyder att katalogen är skapad och max_connections är ändrad
+
+
+För att kontrollera resultat:
+Kollar på rättigheter
+	ls -ld backups/managed
+	ls -l config/database.conf
+Ska bli max_connections=150
+	grep '^max_connections=' config/database.conf
+
+Kör sedan igen
+Ska få ok=2 changed=0 failed=0
+	ansible-playbook -i ansible/inventory.yml ansible/playbook.yml
+
+
+## Lektion 4
